@@ -32,10 +32,10 @@ button.primary{background:var(--accent);border-color:var(--accent);color:white}.
 .remove{padding:4px 8px;border:0;background:#f8eaea;color:#9b3434;border-radius:7px}.add{margin-top:12px;border-style:dashed;width:100%;background:#fffafa}
 .goldbar{display:flex;justify-content:space-between;align-items:center;padding:18px 26px;background:var(--soft);border-top:1px solid var(--line);gap:15px}
 .goldbar strong{color:var(--gold);font-size:23px}.goldbar input{width:120px;text-align:right;font-weight:900;font-size:24px;color:var(--gold)}
-.note{color:var(--muted);font-size:12px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:15px 26px;background:#fff;border-bottom:1px solid var(--line)}
+.note{color:var(--muted);font-size:12px}.tabnav{display:flex;gap:8px;padding:12px 26px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.tabbtn{flex:1;min-width:0;border:1px solid var(--line);background:var(--soft);color:var(--muted);padding:11px 12px;border-radius:10px;font-weight:800}.tabbtn[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}.tab-panel[hidden]{display:none!important}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:15px 26px;background:#fff;border-bottom:1px solid var(--line)}
 .toolbar label{font-size:12px;font-weight:800;color:var(--muted)}input[type=color]{width:40px;height:32px;padding:2px;border:1px solid var(--line);border-radius:7px;background:white;vertical-align:middle;cursor:pointer}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:16px}.portrait{max-height:380px;object-fit:contain}.sectiongrid{grid-template-columns:1fr;padding:0 16px 16px}.statgrid{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.goldbar{padding:16px}.headline{align-items:center}}
-@media print{body{background:white}.top,.actions,.toolbar,.add,.remove,.note{display:none!important}.wrap{margin:0;padding:0}.sheet{border:0;box-shadow:none}.field,.area{border:0!important}.hero,.panel{break-inside:avoid}}
+@media(max-width:760px){.wrap{margin:10px auto;padding:0 8px 100px}.hero{grid-template-columns:1fr;padding:14px;gap:16px}.portraitbox{min-height:180px}.portrait{max-height:280px;min-height:180px;object-fit:contain}.sectiongrid{grid-template-columns:1fr;padding:12px}.statgrid{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.goldbar{padding:16px}.headline{align-items:center}.toolbar{padding:12px;gap:8px}.toolbar button,.toolbar .filebtn{flex:1;text-align:center}.tabnav{position:fixed;top:auto;bottom:0;left:0;right:0;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:5px;background:var(--paper);box-shadow:0 -5px 20px #32151518;border-top:1px solid var(--line)}.tabbtn{padding:10px 4px;font-size:11px;border-radius:9px}.panel{padding:14px}.entrytop button{min-width:40px;min-height:40px}.add{min-height:44px}.actions button,.actions .filebtn{min-height:40px}}
+@media print{body{background:white}.top,.actions,.toolbar,.tabnav,.add,.remove,.note{display:none!important}.wrap{margin:0;padding:0}.sheet{border:0;box-shadow:none}.field,.area{border:0!important}.tab-panel[hidden]{display:block!important}.hero,.panel{break-inside:avoid}}
 </style></head><body>
 <header class="top"><strong>STORYPAPER RPG <span style="opacity:.7">/ FICHA DIGITAL</span></strong><div class="actions"><span id="saveStatus" style="font-size:12px;color:#f0dddd">Salvamento automático</span><button onclick="window.print()">Imprimir / PDF</button><button onclick="exportData()">Exportar</button><label class="filebtn">Importar dados<input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></label><button class="danger" onclick="resetData()">Limpar ficha</button></div></header>
 <main class="wrap"><article class="sheet">
@@ -46,6 +46,13 @@ button.primary{background:var(--accent);border-color:var(--accent);color:white}.
 <button onclick="resetImage()">Remover imagem</button>
 <span class="note">A imagem e a cor escolhidas ficam salvas neste navegador.</span>
 </div>
+<nav class="tabnav" role="tablist" aria-label="Seções da ficha">
+<button class="tabbtn" type="button" role="tab" data-tab="personagem" aria-selected="true">👤 Personagem</button>
+<button class="tabbtn" type="button" role="tab" data-tab="inventario" aria-selected="false">🎒 Inventário</button>
+<button class="tabbtn" type="button" role="tab" data-tab="habilidades" aria-selected="false">✨ Habilidades</button>
+<button class="tabbtn" type="button" role="tab" data-tab="anotacoes" aria-selected="false">📝 Notas</button>
+</nav>
+<section class="tab-panel" data-page="personagem">
 <section class="hero">
 <div class="portraitbox"><img id="portrait" class="portrait" alt="Imagem da ficha" hidden><div id="imagePlaceholder" style="text-align:center;padding:28px;color:var(--muted)"><div style="font-size:42px">＋</div><b>Imagem do personagem</b><p style="font-size:12px">Use “Trocar imagem da ficha” para adicionar uma imagem</p></div><div class="imagehint">Imagem personalizável</div></div>
 <div class="profile">
@@ -58,13 +65,17 @@ button.primary{background:var(--accent);border-color:var(--accent);color:white}.
 <div><h3 style="font:bold 20px Georgia;color:var(--accent);text-align:center;margin:4px 0 12px">ATRIBUTOS</h3><div class="attrs"><div class="attr"><b>FÍSICO</b><input class="field" data-path="physical" type="number" placeholder="0"></div><div class="attr"><b>MENTAL</b><input class="field" data-path="mental" type="number" placeholder="0"></div><div class="attr"><b>SOCIAL</b><input class="field" data-path="social" type="number" placeholder="0"></div></div></div>
 <div><label class="tinylabel">RAÇA / ORIGEM</label><input class="field" data-path="race" placeholder="Digite aqui"></div>
 </div></section>
-<section class="sectiongrid">
-<div class="panel"><h2>INVENTÁRIO</h2><div id="inventory"></div><button class="add" onclick="addEntry('inventory')">＋ Adicionar item</button></div>
-<div class="panel"><h2>SKILLS / HABILIDADES</h2><div id="skills"></div><button class="add" onclick="addEntry('skills')">＋ Adicionar habilidade</button></div>
-<div class="panel"><h2>PERÍCIAS</h2><div id="proficiencies"></div><button class="add" onclick="addEntry('proficiencies')">＋ Adicionar perícia</button></div>
-<div class="panel"><h2>ANOTAÇÕES</h2><textarea class="area" data-path="notes" placeholder="Anotações, efeitos, condições..." style="width:100%;min-height:130px;border:1px solid var(--line);border-radius:8px;padding:10px"></textarea></div>
-</section>
 <footer class="goldbar"><div><span class="tinylabel">MOEDAS</span><strong>GOLDS (G)</strong></div><div style="display:flex;align-items:center;gap:8px"><input class="field" data-path="golds" type="number" placeholder="0"><strong>G</strong></div></footer>
+</section>
+<section class="tab-panel" data-page="inventario" hidden>
+<div class="sectiongrid" style="grid-template-columns:1fr"><div class="panel"><h2>INVENTÁRIO</h2><div id="inventory"></div><button class="add" onclick="addEntry('inventory')">＋ Adicionar item</button></div></div>
+</section>
+<section class="tab-panel" data-page="habilidades" hidden>
+<div class="sectiongrid"><div class="panel"><h2>SKILLS / HABILIDADES</h2><div id="skills"></div><button class="add" onclick="addEntry('skills')">＋ Adicionar habilidade</button></div><div class="panel"><h2>PERÍCIAS</h2><div id="proficiencies"></div><button class="add" onclick="addEntry('proficiencies')">＋ Adicionar perícia</button></div></div>
+</section>
+<section class="tab-panel" data-page="anotacoes" hidden>
+<div class="sectiongrid" style="grid-template-columns:1fr"><div class="panel"><h2>ANOTAÇÕES</h2><textarea class="area" data-path="notes" placeholder="Anotações, efeitos, condições..." style="width:100%;min-height:220px;border:1px solid var(--line);border-radius:8px;padding:10px"></textarea></div></div>
+</section>
 </article><p class="note">Ficha genérica: comece preenchendo os campos. As alterações são salvas automaticamente neste navegador. Exporte os dados para fazer backup ou transferir a ficha.</p></main>
 <script>
 const blank={name:"",class:"",level:"",hp:"",hpMax:"",fc:"",fcMax:"",r:"",physical:"",mental:"",social:"",race:"",golds:"",notes:"",inventory:[],skills:[],proficiencies:[],theme:"#762525",image:""};
@@ -82,5 +93,8 @@ function resetData(){if(confirm('Apagar todos os dados desta ficha neste navegad
 document.getElementById('themeColor').addEventListener('input',e=>setTheme(e.target.value));
 document.getElementById('imageFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{data.image=r.result;portrait.src=data.image;portrait.hidden=false;imagePlaceholder.hidden=true;save()};r.readAsDataURL(f)});
 function resetImage(){data.image='';portrait.removeAttribute('src');portrait.hidden=true;imagePlaceholder.hidden=false;save()}
+function showTab(name){document.querySelectorAll('[data-page]').forEach(section=>{section.hidden=section.dataset.page!==name});document.querySelectorAll('[data-tab]').forEach(button=>{const active=button.dataset.tab===name;button.setAttribute('aria-selected',active?'true':'false');button.tabIndex=active?0:-1});try{sessionStorage.setItem('storypaper-active-tab',name)}catch(e){}}
+document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>showTab(button.dataset.tab)));
 render();
+let initialTab='personagem';try{const savedTab=sessionStorage.getItem('storypaper-active-tab');if(['personagem','inventario','habilidades','anotacoes'].includes(savedTab))initialTab=savedTab}catch(e){}showTab(initialTab);
 </script></body></html>
