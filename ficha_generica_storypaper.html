@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storypaper RPG — Ficha Digital</title>
+<style>
+:root{--accent:#762525;--accent2:#8d3030;--paper:#fffdfb;--ink:#2e2525;--muted:#806d6d;--line:#eadada;--soft:#fbf3f1;--gold:#b68a32}
+*{box-sizing:border-box}body{margin:0;background:#f3eeee;color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.top{background:var(--accent);color:white;padding:14px max(18px,calc((100vw - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top strong{letter-spacing:.08em}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.filebtn{border:1px solid #d9bebe;background:white;color:var(--accent);padding:9px 13px;border-radius:9px;font-weight:700;cursor:pointer;font-size:13px}
+button.primary{background:var(--accent);border-color:var(--accent);color:white}.danger{color:#a12d2d}
+.wrap{max-width:1120px;margin:24px auto;padding:0 16px 48px}.sheet{background:var(--paper);border:1px solid #e7dddd;border-radius:18px;overflow:hidden;box-shadow:0 12px 40px #32151512}
+.hero{display:grid;grid-template-columns:minmax(230px,.85fr) 1.4fr;gap:28px;padding:26px}
+.portraitbox{position:relative;min-height:300px;border-radius:12px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center;border:1px dashed var(--line)}
+.portrait{width:100%;height:100%;max-height:540px;min-height:300px;object-fit:cover;object-position:top;display:block}
+.imagehint{position:absolute;bottom:10px;left:10px;right:10px;background:#ffffffdf;color:var(--ink);padding:9px;border-radius:8px;font-size:12px;text-align:center}
+.profile{display:flex;flex-direction:column;gap:18px}.headline{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.name{font-family:Georgia,serif;color:var(--accent);font-size:clamp(34px,5vw,58px);font-weight:700;line-height:1.05}
+.level{background:var(--accent);color:white;padding:12px 17px;font:bold 30px Georgia;border-radius:0 0 0 18px;min-width:62px;text-align:center}
+.field{border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;font:inherit;min-width:0;width:100%;padding:5px 2px;outline:none}
+.field:focus,.area:focus{border-color:var(--accent);background:var(--soft)}
+.namefield{font:inherit;font-family:Georgia,serif;color:var(--accent);font-size:inherit;font-weight:inherit}
+.sub{font-weight:800;color:var(--accent2);letter-spacing:.04em;margin-top:7px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr 100px;gap:10px}.stat{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:13px}
+.stat label,.tinylabel{display:block;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.1em;margin-bottom:5px}
+.stat input{font-size:23px;font-weight:800;color:var(--accent)}
+.attrs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.attr{border:1px solid var(--line);border-radius:12px;text-align:center;padding:13px 8px}
+.attr b{display:block;color:var(--accent);font-size:12px;letter-spacing:.08em}.attr input{text-align:center;font-size:28px;font-weight:800;color:var(--accent)}
+.sectiongrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0 26px 26px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}.panel h2{font:bold 22px Georgia;color:var(--accent);margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--accent)}
+.entry{padding:12px 0;border-bottom:1px solid var(--line)}.entry:last-child{border-bottom:0}.entrytop{display:flex;align-items:center;gap:8px}
+.entrytop input{font-weight:800;color:var(--accent);font-size:15px}.entry .area{width:100%;resize:vertical;min-height:44px;border:0;border-bottom:1px solid transparent;background:transparent;padding:6px 2px;font:12px/1.45 inherit;color:var(--ink);outline:none}
+.remove{padding:4px 8px;border:0;background:#f8eaea;color:#9b3434;border-radius:7px}.add{margin-top:12px;border-style:dashed;width:100%;background:#fffafa}
+.goldbar{display:flex;justify-content:space-between;align-items:center;padding:18px 26px;background:var(--soft);border-top:1px solid var(--line);gap:15px}
+.goldbar strong{color:var(--gold);font-size:23px}.goldbar input{width:120px;text-align:right;font-weight:900;font-size:24px;color:var(--gold)}
+.note{color:var(--muted);font-size:12px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:15px 26px;background:#fff;border-bottom:1px solid var(--line)}
+.toolbar label{font-size:12px;font-weight:800;color:var(--muted)}input[type=color]{width:40px;height:32px;padding:2px;border:1px solid var(--line);border-radius:7px;background:white;vertical-align:middle;cursor:pointer}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:16px}.portrait{max-height:380px;object-fit:contain}.sectiongrid{grid-template-columns:1fr;padding:0 16px 16px}.statgrid{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.goldbar{padding:16px}.headline{align-items:center}}
+@media print{body{background:white}.top,.actions,.toolbar,.add,.remove,.note{display:none!important}.wrap{margin:0;padding:0}.sheet{border:0;box-shadow:none}.field,.area{border:0!important}.hero,.panel{break-inside:avoid}}
+</style></head><body>
+<header class="top"><strong>STORYPAPER RPG <span style="opacity:.7">/ FICHA DIGITAL</span></strong><div class="actions"><span id="saveStatus" style="font-size:12px;color:#f0dddd">Salvamento automático</span><button onclick="window.print()">Imprimir / PDF</button><button onclick="exportData()">Exportar</button><label class="filebtn">Importar dados<input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></label><button class="danger" onclick="resetData()">Limpar ficha</button></div></header>
+<main class="wrap"><article class="sheet">
+<div class="toolbar">
+<label>Cor do tema <input type="color" id="themeColor" value="#762525"></label>
+<label class="filebtn">Trocar imagem da ficha<input id="imageFile" type="file" accept="image/*" hidden></label>
+<button onclick="document.getElementById('imageFile').click()">Escolher imagem</button>
+<button onclick="resetImage()">Remover imagem</button>
+<span class="note">A imagem e a cor escolhidas ficam salvas neste navegador.</span>
+</div>
+<section class="hero">
+<div class="portraitbox"><img id="portrait" class="portrait" alt="Imagem da ficha" hidden><div id="imagePlaceholder" style="text-align:center;padding:28px;color:var(--muted)"><div style="font-size:42px">＋</div><b>Imagem do personagem</b><p style="font-size:12px">Use “Trocar imagem da ficha” para adicionar uma imagem</p></div><div class="imagehint">Imagem personalizável</div></div>
+<div class="profile">
+<div class="headline"><div style="min-width:0;flex:1"><input class="field namefield" data-path="name" placeholder="NOME DO PERSONAGEM"><input class="field sub" data-path="class" placeholder="CLASSE / TÍTULO"></div><div class="level"><input class="field" data-path="level" type="number" placeholder="1" style="color:white;text-align:center;font:inherit;width:35px" aria-label="Nível"></div></div>
+<div class="statgrid">
+<div class="stat"><label>VIDA · HP</label><div style="display:flex;align-items:center;gap:5px"><input class="field" data-path="hp" type="number" placeholder="0"><span>/</span><input class="field" data-path="hpMax" type="number" placeholder="0"></div></div>
+<div class="stat"><label>FOCO · FC</label><div style="display:flex;align-items:center;gap:5px"><input class="field" data-path="fc" type="number" placeholder="0"><span>/</span><input class="field" data-path="fcMax" type="number" placeholder="0"></div></div>
+<div class="stat"><label>RESISTÊNCIA · R</label><input class="field" data-path="r" type="number" placeholder="0"></div>
+</div>
+<div><h3 style="font:bold 20px Georgia;color:var(--accent);text-align:center;margin:4px 0 12px">ATRIBUTOS</h3><div class="attrs"><div class="attr"><b>FÍSICO</b><input class="field" data-path="physical" type="number" placeholder="0"></div><div class="attr"><b>MENTAL</b><input class="field" data-path="mental" type="number" placeholder="0"></div><div class="attr"><b>SOCIAL</b><input class="field" data-path="social" type="number" placeholder="0"></div></div></div>
+<div><label class="tinylabel">RAÇA / ORIGEM</label><input class="field" data-path="race" placeholder="Digite aqui"></div>
+</div></section>
+<section class="sectiongrid">
+<div class="panel"><h2>INVENTÁRIO</h2><div id="inventory"></div><button class="add" onclick="addEntry('inventory')">＋ Adicionar item</button></div>
+<div class="panel"><h2>SKILLS / HABILIDADES</h2><div id="skills"></div><button class="add" onclick="addEntry('skills')">＋ Adicionar habilidade</button></div>
+<div class="panel"><h2>PERÍCIAS</h2><div id="proficiencies"></div><button class="add" onclick="addEntry('proficiencies')">＋ Adicionar perícia</button></div>
+<div class="panel"><h2>ANOTAÇÕES</h2><textarea class="area" data-path="notes" placeholder="Anotações, efeitos, condições..." style="width:100%;min-height:130px;border:1px solid var(--line);border-radius:8px;padding:10px"></textarea></div>
+</section>
+<footer class="goldbar"><div><span class="tinylabel">MOEDAS</span><strong>GOLDS (G)</strong></div><div style="display:flex;align-items:center;gap:8px"><input class="field" data-path="golds" type="number" placeholder="0"><strong>G</strong></div></footer>
+</article><p class="note">Ficha genérica: comece preenchendo os campos. As alterações são salvas automaticamente neste navegador. Exporte os dados para fazer backup ou transferir a ficha.</p></main>
+<script>
+const blank={name:"",class:"",level:"",hp:"",hpMax:"",fc:"",fcMax:"",r:"",physical:"",mental:"",social:"",race:"",golds:"",notes:"",inventory:[],skills:[],proficiencies:[],theme:"#762525",image:""};
+let data={...blank};try{data={...data,...JSON.parse(localStorage.getItem('storypaper-generic')||'{}')}}catch(e){}
+function setTheme(c){document.documentElement.style.setProperty('--accent',c);document.documentElement.style.setProperty('--accent2',shade(c,-15));document.documentElement.style.setProperty('--soft',shade(c,92));document.documentElement.style.setProperty('--line',shade(c,78));document.getElementById('themeColor').value=c;data.theme=c;save()}
+function shade(hex,p){let n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const t=p<0?0:255,a=Math.abs(p)/100;return '#'+[r,g,b].map(v=>Math.round((t-v)*a+v).toString(16).padStart(2,'0')).join('')}
+function bind(){document.querySelectorAll('[data-path]').forEach(el=>{const k=el.dataset.path;if(data[k]!==undefined)el.value=data[k];el.addEventListener('input',()=>{data[k]=el.type==='number'?(el.value===''?'':Number(el.value)):el.value;save()})})}
+function renderList(k){const host=document.getElementById(k);host.innerHTML='';data[k].forEach((item,i)=>{const d=document.createElement('div');d.className='entry';d.innerHTML='<div class="entrytop"><input class="field" placeholder="Nome"><button class="remove" title="Remover">×</button></div><textarea class="area" placeholder="Descrição / efeito"></textarea>';let n=d.querySelector('input'),b=d.querySelector('button'),a=d.querySelector('textarea');n.value=item.name||'';a.value=item.desc||'';n.oninput=()=>{item.name=n.value;save()};a.oninput=()=>{item.desc=a.value;save()};b.onclick=()=>{data[k].splice(i,1);renderList(k);save()};host.appendChild(d)})}
+function render(){bind();['inventory','skills','proficiencies'].forEach(renderList);setTheme(data.theme||blank.theme);if(data.image){portrait.src=data.image;portrait.hidden=false;imagePlaceholder.hidden=true}}
+function addEntry(k){data[k].push({name:'',desc:''});renderList(k);save();document.querySelectorAll('#'+k+' input')?.[data[k].length-1]?.focus()}
+function save(){localStorage.setItem('storypaper-generic',JSON.stringify(data));document.getElementById('saveStatus').textContent='Salvo automaticamente'}
+function exportData(){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download=(data.name||'ficha-storypaper').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json';a.click();URL.revokeObjectURL(u)}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{data={...blank,...JSON.parse(r.result)};save();location.reload()}catch(x){alert('Arquivo inválido.')}};r.readAsText(f)}
+function resetData(){if(confirm('Apagar todos os dados desta ficha neste navegador?')){localStorage.removeItem('storypaper-generic');location.reload()}}
+document.getElementById('themeColor').addEventListener('input',e=>setTheme(e.target.value));
+document.getElementById('imageFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{data.image=r.result;portrait.src=data.image;portrait.hidden=false;imagePlaceholder.hidden=true;save()};r.readAsDataURL(f)});
+function resetImage(){data.image='';portrait.removeAttribute('src');portrait.hidden=true;imagePlaceholder.hidden=false;save()}
+render();
+</script></body></html>
